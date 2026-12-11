@@ -353,7 +353,7 @@ export const isRelayTracingEnabled = (env: Readonly<Record<string, string | unde
   }).pipe(
     Effect.map(
       ({ telemetry, t3, spec }) =>
-        // Code Zero: off unless T3CODE_TELEMETRY_ENABLED=true, like product analytics.
+        // This fork: off unless T3CODE_TELEMETRY_ENABLED=true, like product analytics.
         (telemetry.value ?? false) && !isDoNotTrackSet(env) && !(t3.value ?? spec.value ?? false),
     ),
     Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(env))),

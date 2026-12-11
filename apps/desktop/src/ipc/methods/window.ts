@@ -153,7 +153,7 @@ export const installRelayTelemetryEnabled = Effect.fn("desktop.ipc.window.instal
             Effect.map((known) => {
               if (!policyAllows) return false;
               if (known) return isRelayTracingEnabled(env);
-              // Code Zero defaults off, so before the login shell is read only an explicit opt-out
+              // This fork defaults off, so before the login shell is read only an explicit opt-out
               // is final; an opt-in may still arrive from the shell.
               return isRelayTracingEnabled({ T3CODE_TELEMETRY_ENABLED: "true", ...env })
                 ? null
