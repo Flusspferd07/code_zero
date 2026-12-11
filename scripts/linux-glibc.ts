@@ -4,7 +4,8 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import * as NodeUtil from "node:util";
 
-// Both Linux release jobs build on Ubuntu 24.04; this is a build ceiling, not a distro support promise.
+// Code Zero builds on Kali (glibc 2.42), not T3's Ubuntu 24.04 (2.39); this is a build ceiling,
+// not a distro support promise.
 const GLIBC_BUILD_CEILING = "2.42";
 const readelf = NodeUtil.promisify(NodeChildProcess.execFile);
 
