@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.flusspferd07.codezero</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Code Zero</name>
+  <summary>Desktop GUI for coding agents on Kali Linux</summary>
+  <developer id="io.github.flusspferd07">
+    <name>Flusspferd07</name>
+  </developer>
+  <description>
+    <p>
+      Code Zero is an unofficial fork based on the T3 Code source code. It is
+      not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
+    </p>
+    <p>
+      Work with your existing coding agent subscriptions, review code changes,
+      and run commands in your projects.
+    </p>
+  </description>
+  <launchable type="desktop-id">code-zero.desktop</launchable>
+  <icon type="stock">code-zero</icon>
+  <provides>
+    <binary>code-zero</binary>
+  </provides>
+  <categories>
+    <category>Development</category>
+  </categories>
+  <url type="homepage">https://github.com/Flusspferd07/code_zero</url>
+  <url type="bugtracker">https://github.com/Flusspferd07/code_zero/issues</url>
+  <url type="vcs-browser">https://github.com/Flusspferd07/code_zero</url>
+</component>
