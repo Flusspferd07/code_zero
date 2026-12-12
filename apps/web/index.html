@@ -234,6 +234,17 @@
           );
         };
 
+        // This fork: a profile that never picked a theme starts on Zero, following the OS
+        // appearance. Saving it as a choice keeps boot and runtime in agreement.
+        try {
+          if (window.localStorage.getItem("t3code:theme") === null) {
+            window.localStorage.setItem("t3code:theme", "zero");
+            if (window.localStorage.getItem(THEME_APPEARANCE_MODE_STORAGE_KEY) === null) {
+              window.localStorage.setItem(THEME_APPEARANCE_MODE_STORAGE_KEY, "system");
+            }
+          }
+        } catch {}
+
         try {
           const storedTheme = window.localStorage.getItem("t3code:theme");
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;

@@ -76,4 +76,71 @@ describe("Zero theme", () => {
       });
     }
   });
+
+  it.each([
+    { prefersDark: true, mode: "dark" as const },
+    { prefersDark: false, mode: "light" as const },
+  ])("is the default for a fresh profile ($mode OS)", ({ prefersDark, mode }) => {
+    const boot = runBootScript({}, prefersDark);
+    expect(boot.storage).toMatchObject({
+      "t3code:theme": "zero",
+      "t3code:theme-appearance-mode": "system",
+    });
+    expect(boot.themeId).toBe("zero");
+    expect(boot.isDark).toBe(prefersDark);
+    expect(boot.backgroundColor).toBe(getThemeColorsForMode(ZERO_THEME, mode)!.chrome);
+  });
+
+  it("leaves a theme the user picked alone", () => {
+    const boot = runBootScript(
+      { "t3code:theme": "system", "t3code:theme-appearance-mode": "dark" },
+      false,
+    );
+    expect(boot.storage["t3code:theme"]).toBe("system");
+    expect(boot.themeId).toBeUndefined();
+    expect(boot.isDark).toBe(true);
+  });
 });
+
+// A trimmed copy of themeBoot.test.ts's harness, with a writable storage.
+function runBootScript(initial: Record<string, string>, prefersDark: boolean) {
+  const script = indexHtml.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  if (!script) throw new Error("Could not find the inline boot script in index.html");
+  const storage: Record<string, string> = { ...initial };
+  const classes = new Set<string>();
+  const documentElement = {
+    dataset: {} as Record<string, string | undefined>,
+    classList: {
+      add: (name: string) => void classes.add(name),
+      remove: (name: string) => void classes.delete(name),
+      toggle: (name: string, force?: boolean) => {
+        const next = force ?? !classes.has(name);
+        if (next) classes.add(name);
+        else classes.delete(name);
+        return next;
+      },
+    },
+    style: { backgroundColor: "", setProperty: () => {} },
+  };
+  const fakeWindow = {
+    localStorage: {
+      getItem: (key: string): string | null => storage[key] ?? null,
+      setItem: (key: string, value: string) => {
+        storage[key] = value;
+      },
+    },
+    matchMedia: () => ({ matches: prefersDark }),
+  };
+  const fakeDocument = { documentElement, querySelectorAll: () => [] };
+  const fakeCss = {
+    supports: (property: string, value: string) =>
+      property === "color" && themeColorToHex(value) !== null,
+  };
+  new Function("window", "document", "CSS", script)(fakeWindow, fakeDocument, fakeCss);
+  return {
+    storage,
+    themeId: documentElement.dataset.themeId,
+    isDark: classes.has("dark"),
+    backgroundColor: documentElement.style.backgroundColor,
+  };
+}
