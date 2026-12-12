@@ -110,6 +110,8 @@ const WHOLE_TEXT_NAMES = new Set([
 // Names shown as-is in every language. Removed from the text before looking for words.
 const PROPER_NOUNS = [
   "T3 Code",
+  // This fork's name (see scripts/code-zero/rebrand.ts).
+  "Code Zero",
   "T3 Connect",
   "T3 Chat",
   "GitHub",
