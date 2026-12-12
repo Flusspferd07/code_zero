@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { T3Wordmark } from "../T3Wordmark";
+import { BRAND_ACCENT_CLASS, T3Wordmark } from "../T3Wordmark";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {
   return (
@@ -23,10 +23,11 @@ export function StandalonePageHeader({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
-        <span className="flex items-baseline gap-1.5" role="img" aria-label="Code Zero">
-          <T3Wordmark className="h-3 w-auto shrink-0 text-foreground" aria-hidden />
-          {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product wordmark */}
-          <span className="text-lg font-medium tracking-tight">Code</span>
+        <span className="flex items-baseline gap-2 font-mono" role="img" aria-label="Code Zero">
+          <T3Wordmark className={`h-3 w-auto shrink-0 ${BRAND_ACCENT_CLASS}`} aria-hidden />
+          <span className="text-lg font-medium tracking-tight text-foreground">
+            code_<span className={BRAND_ACCENT_CLASS}>zero</span>
+          </span>
         </span>
         {context ? <span className="text-sm">{context}</span> : null}
       </div>
