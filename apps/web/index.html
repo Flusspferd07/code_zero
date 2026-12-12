@@ -122,6 +122,21 @@
               chrome: "oklch(0.225975 0.031062 293.741)",
             },
           },
+          // This fork's own theme (packages/shared/src/codeZeroTheme.ts).
+          zero: {
+            light: {
+              background: "oklch(0.977 0.007 300)",
+              foreground: "oklch(0.2 0.04 298)",
+              accent: "oklch(0.53 0.2 296)",
+              chrome: "oklch(0.977 0.007 300)",
+            },
+            dark: {
+              background: "oklch(0.148 0.016 298)",
+              foreground: "oklch(0.95 0.02 300)",
+              accent: "oklch(0.67 0.2 299)",
+              chrome: "oklch(0.148 0.016 298)",
+            },
+          },
         };
         const BUILT_IN_THEME_MODES = Object.fromEntries(
           Object.entries(BUILT_IN_THEME_PALETTES).map(([id, palettes]) => [
@@ -143,6 +158,7 @@
           "t3-ocean",
           "t3-ember",
           "t3-iris",
+          "zero",
         ];
         const setThemeColor = (color) => {
           for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {

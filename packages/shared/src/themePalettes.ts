@@ -15,6 +15,8 @@ export const RESERVED_THEME_IDS: ReadonlySet<string> = new Set([
   "t3-ocean",
   "t3-ember",
   "t3-iris",
+  // This fork's own theme (see codeZeroTheme.ts).
+  "zero",
 ]);
 
 /** The mobile default id is valid in saved themes but cannot be published because web/desktop cannot resolve it. */
@@ -933,3 +935,6 @@ export function getThemeColorsForAppearance(
   if (theme.appearance === appearance) return theme.colors;
   return theme.variants?.[appearance] ?? null;
 }
+
+// This fork's own theme lives in its own file to keep upstream merges simple.
+export { ZERO_THEME } from "./codeZeroTheme.ts";
