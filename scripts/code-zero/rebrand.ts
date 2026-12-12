@@ -22,6 +22,8 @@ const PROTECTED_LINE = [
   /T3 Code \((Alpha|Dev)\)/,
   /(Written|Added) by T3 Code/,
   /serverInfo/,
+  // T3's own phone app and GitHub app keep their store names.
+  /T3 Code (for GitHub|app for iPhone|on your phone)|shows the T3 Code app/,
 ];
 // Tests that use the name only as sample input next to other spellings of it.
 const SAMPLE_TEXT_FILES = new Set([
